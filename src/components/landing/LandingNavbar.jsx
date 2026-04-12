@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
 import { siteConfig } from '@/lib/siteConfig';
 
 const navLinks = [
 { label: 'ראשי', href: '#hero' },
 { label: 'אודות', href: '#about' },
-{ label: 'רכבים', href: '#cars' },
+  { label: 'רכבים', href: '/cars' },
 { label: 'צור קשר', href: '#contact' }];
 
 
 export default function LandingNavbar() {
   const [open, setOpen] = useState(false);
+    const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -21,6 +22,7 @@ export default function LandingNavbar() {
   }, []);
 
   const scrollTo = (href) => {
+    if (href.startsWith('/')) { navigate(href); return; }
     setOpen(false);
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
