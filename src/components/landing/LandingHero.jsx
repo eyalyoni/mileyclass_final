@@ -33,7 +33,7 @@ export default function LandingHero() {
 
         {/* Primary buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-          <button onClick={() => scrollTo('#cars')}
+                <button onClick={() => window.location.href='/cars'}>
           className="flex items-center gap-2 bg-[#D4AF37] hover:bg-[#c4a030] text-black font-bold px-8 py-3.5 rounded transition-all text-base">
             צפה ברכבים
             <ArrowRight className="w-4 h-4" />
