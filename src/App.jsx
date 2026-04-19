@@ -4,6 +4,7 @@ import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider } from '@/lib/AuthContext';
+import { Analytics } from '@vercel/analytics/react';
 
 // Layout imports
 import CustomerLayout from '@/components/layout/CustomerLayout';
@@ -54,6 +55,7 @@ function App() {
           <AccessibilityWidget />
         </Router>
         <Toaster />
+        <Analytics />
       </QueryClientProvider>
     </AuthProvider>
   )
